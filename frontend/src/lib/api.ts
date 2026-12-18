@@ -1,9 +1,9 @@
 import type { ApiResponse, ModelInfo, Tutorial, ChatResult, BiliVideo, WorkGrade } from './types'
 import type { Post, CommentItem } from '../data/communityPosts'
 
-// 跟随访问主机名，IP 直连也能请求到后端
+// 默认使用当前页面的协议、主机和端口
 const API_BASE =
-  import.meta.env.VITE_API_BASE || `http://${window.location.hostname}:3000`
+  import.meta.env.VITE_API_BASE || window.location.origin
 
 // AI 接口慢，超时就报错重试，别一直转圈
 const AI_TIMEOUT = 150_000
